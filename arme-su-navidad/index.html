@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <title>Arme su Navidad Siete Mares</title>
-<meta name="description" content="Cotizador de Navidad de Restaurante Siete Mares. Indica cuántas personas son, elige combos para 4 (pernil, jamón o pavo relleno), agrega extras como paella, croquetas o carne por libra, y la página arma la cotización con ITBMS. Al final envía el pedido por WhatsApp al restaurante, se lo manda a otra persona o lo guarda como imagen.">
+<meta name="description" content="Cotizador de Navidad de Restaurante Siete Mares. Indica cuántas personas son, elige combos para 4 (pernil, jamón o pavo relleno), agrega extras como paella, croquetas o carne por libra, y la página arma la cotización con ITBMS. Es solo para retirar en el restaurante. Al final envía el pedido por WhatsApp al restaurante, se lo manda a otra persona o lo guarda como imagen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -107,6 +107,8 @@ dialog .close{width:100%;min-height:48px;border-radius:14px;border:0;background:
 .test{background:#1d2a2b;color:#FFF2DE;font-size:13px;text-align:center;padding:6px 16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+header p.pickup{display:inline-block;margin-top:14px;background:var(--hdrink);color:var(--hdr);font-weight:800;padding:8px 16px;border-radius:999px;font-size:15px}
+
 img{max-width:100%}[hidden]{display:none!important}
 </style>
 </head>
@@ -121,6 +123,7 @@ img{max-width:100%}[hidden]{display:none!important}
     <div class="script">Arme su</div>
     <h1>Navidad en Siete Mares</h1>
     <p>Díganos cuántos son, escoja lo que va en la mesa y le armamos la cotización. Envíela a Siete Mares por WhatsApp o compártala con la familia.</p>
+    <p class="pickup">Solo para retirar en el restaurante. No hacemos entregas a domicilio.</p>
   </div>
 </header>
 <main class="band">
@@ -135,7 +138,7 @@ img{max-width:100%}[hidden]{display:none!important}
     </section>
     <section class="step" id="s2">
       <h2><b>2</b>Sus combos de Navidad</h2>
-      <p class="hint">Cada combo es para 4 personas, para retirar o a domicilio.</p>
+      <p class="hint">Cada combo es para 4 personas. Solo para retirar en el restaurante.</p>
       <div class="opts" id="modeOpts"></div>
       <div id="modeBody"></div>
     </section>
@@ -152,7 +155,7 @@ img{max-width:100%}[hidden]{display:none!important}
       <p class="hint">Opcional. Lo que quiera que sepamos de su pedido.</p>
       <label for="fName">Su nombre</label><input id="fName" autocomplete="name" placeholder="Nombre y apellido">
       <label for="fCel">Su celular</label><input id="fCel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6000-0000">
-      <label for="fNotes">Notas</label><textarea id="fNotes" placeholder="Ej.: lo necesito a domicilio el 24 a mediodía"></textarea>
+      <label for="fNotes">Notas</label><textarea id="fNotes" placeholder="Ej.: lo retiro el 24 a mediodía"></textarea>
     </section>
   </div>
   <aside id="ticket">
@@ -178,7 +181,7 @@ img{max-width:100%}[hidden]{display:none!important}
         <button class="copy" id="sImg">Guardar como imagen</button>
       </div>
       <details><summary>Ver el mensaje que le llega a Siete Mares</summary><pre id="tMsg"></pre></details>
-      <p class="fine">Precios en dólares. Del 1 al 31 de diciembre o hasta agotar existencias. Cantidades limitadas. No aplican otros descuentos. WhatsApp 6621-5905. Para fiestas de 20 a 110 personas en el Lounge, consulte los buffets en restaurantesietemares.com/navidad.</p>
+      <p class="fine">Solo para retiro en el restaurante. Precios en dólares. Del 1 al 31 de diciembre o hasta agotar existencias. Cantidades limitadas. No aplican otros descuentos. WhatsApp 6621-5905. Para fiestas de 20 a 110 personas en el Lounge, consulte los buffets en restaurantesietemares.com/navidad.</p>
     </div>
   </aside>
 </main>
@@ -187,7 +190,7 @@ img{max-width:100%}[hidden]{display:none!important}
 <dialog id="dImg"><div class="dh"><small>Su Navidad</small><h3>Guárdela o compártala</h3></div><div class="db"><img id="imgOut" alt="Imagen de la cotización de Navidad Siete Mares"><p class="hint">En el celular, mantenga presionada la imagen para guardarla o compartirla. En la computadora, haga clic derecho y elija Guardar imagen.</p><button class="close" data-close>Listo</button></div></dialog>
 <script>
 {
-const C={"WA": "50766215905", "LINK": "restaurantesietemares.com/navidad", "bulbs": ["#faf7f0", "#b9542f", "#dce8ea", "#c9a45c"], "PROT": [{"id": "pernil", "n": "Pernil", "full": "Pernil al horno", "combo": 54}, {"id": "jamon", "n": "Jamón", "full": "Jamón hawaiano", "combo": 56}, {"id": "pavo", "n": "Pavo", "full": "Pavo relleno de frutos secos", "combo": 59}], "PLATOS": [], "COMBO_INC": ["Arroz con guandú", "Plátano en tentación", "Tamalitos de gallina", "Rosca artesanal"], "PLATO_INC": [], "EXA": [{"id": "rosca", "n": "Rosca artesanal", "d": "1 unidad", "p": 7}, {"id": "tamal", "n": "Tamalito de gallina", "p": 2}, {"id": "platano", "n": "Plátano en tentación", "d": "Por persona", "p": 2, "line": "Plátano en tentación (por persona)"}, {"id": "guandu", "n": "Arroz con guandú", "d": "Por persona", "p": 4, "line": "Arroz con guandú (por persona)"}, {"id": "ens", "n": "Ensalada de papa con pollo", "d": "Para 4 personas", "p": 16, "line": "Ensalada de papa con pollo (para 4)"}], "EXD": [], "EXB": [{"id": "paella", "n": "Paella mixta", "d": "Por persona", "p": 16, "line": "Paella mixta (por persona)"}, {"id": "marinera", "n": "Arroz marinera", "d": "Por persona", "p": 16, "line": "Arroz marinera (por persona)"}, {"id": "cbac", "n": "Croquetas de bacalao", "d": "6 unidades", "p": 9, "line": "Croquetas de bacalao (6)"}, {"id": "cjam", "n": "Croquetas de jamón serrano", "d": "6 unidades", "p": 9, "line": "Croquetas de jamón serrano (6)"}], "LB": [{"id": "lpernil", "n": "Pernil", "p": 8.75}, {"id": "ljamon", "n": "Jamón", "p": 11.25}, {"id": "lpavo", "n": "Pavo", "p": 12}], "ALT": {"one": "paella mixta", "many": "paellas mixtas", "desc": "Por persona, {p} cada una.", "line": "Paella mixta (por persona)", "p": 16}, "IMG": {"bg": "#faf7f0", "hdr": "#082a4a", "hdrInk": "#faf7f0", "fKick": "italic 500 60px 'Cormorant Garamond', Georgia, serif", "fTitle": "700 104px 'Cormorant Garamond', Georgia, serif", "title": "Siete Mares", "accent": "#b9542f", "accent2": "#082a4a", "ink": "#202b33", "soft": "#46515a", "line": "#d8d2c7", "foot": "#082a4a", "fs": "Barlow, Arial, sans-serif", "fTotal": "700 88px 'Cormorant Garamond', Georgia, serif"}, "T": {"carry": "Lleva {got} de {target} {w}", "which": "¿De qué {lo} desea?", "mix": "Puede mezclar: uno de pavo y otro de pernil, por ejemplo.", "carryC": "Lleva <b>{tot} {w}</b>: alcanza{n} para {p}. ¿Desea que sobre para el recalentado?", "addOne": "¿Desea sumar un combo para compartir?", "justRight": "Completa con lo justo.", "keepCombos": "Siga con los combos", "remNote": "Para <b>{n}</b> le alcanzan <b>{k} {w}</b> ({pp} personas) y le {falta} <b>{f}</b>.", "remNote0": "Para <b>{n}</b>, un combo alcanza para 4.", "pickN": "Escoja {n} {w}", "pickProt": "escoja la proteína del", "completeN": "complete {target} {w} (lleva {got})", "empty": "Todavía no hay nada. Empiece por el paso 2.", "coord": "La entrega a domicilio o el retiro, con día y hora, se coordinan con Siete Mares por WhatsApp.", "hello": "Buen día, Siete Mares. Quisiera hacer este pedido de Navidad:", "bye": "Quedo pendiente para coordinar la entrega a domicilio o el retiro. Gracias.", "shareHead": "Así va nuestra Navidad de Siete Mares 🎄", "shareCta": "Cotice la suya aquí:", "sendTo": "Enviárselo por WhatsApp", "pickWho": "Escoger a quién enviárselo", "protPick": "La proteína que escoja", "imgKick": "Nuestra Navidad", "imgWa": "Pídalo por WhatsApp 6621-5905", "imgLink": "Cotice la suya en", "copied": "Copiado. Péguelo en WhatsApp", "copyFail": "Seleccione el mensaje de abajo y cópielo"}}, T=C.T, TAX=0.07;
+const C={"WA": "50766215905", "LINK": "restaurantesietemares.com/navidad", "bulbs": ["#faf7f0", "#b9542f", "#dce8ea", "#c9a45c"], "PROT": [{"id": "pernil", "n": "Pernil", "full": "Pernil al horno", "combo": 54}, {"id": "jamon", "n": "Jamón", "full": "Jamón hawaiano", "combo": 56}, {"id": "pavo", "n": "Pavo", "full": "Pavo relleno de frutos secos", "combo": 59}], "PLATOS": [], "COMBO_INC": ["Arroz con guandú", "Plátano en tentación", "Tamalitos de gallina", "Rosca artesanal"], "PLATO_INC": [], "EXA": [{"id": "rosca", "n": "Rosca artesanal", "d": "1 unidad", "p": 7}, {"id": "tamal", "n": "Tamalito de gallina", "p": 2}, {"id": "platano", "n": "Plátano en tentación", "d": "Por persona", "p": 2, "line": "Plátano en tentación (por persona)"}, {"id": "guandu", "n": "Arroz con guandú", "d": "Por persona", "p": 4, "line": "Arroz con guandú (por persona)"}, {"id": "ens", "n": "Ensalada de papa con pollo", "d": "Para 4 personas", "p": 16, "line": "Ensalada de papa con pollo (para 4)"}], "EXD": [], "EXB": [{"id": "paella", "n": "Paella mixta", "d": "Por persona", "p": 16, "line": "Paella mixta (por persona)"}, {"id": "marinera", "n": "Arroz marinera", "d": "Por persona", "p": 16, "line": "Arroz marinera (por persona)"}, {"id": "cbac", "n": "Croquetas de bacalao", "d": "6 unidades", "p": 9, "line": "Croquetas de bacalao (6)"}, {"id": "cjam", "n": "Croquetas de jamón serrano", "d": "6 unidades", "p": 9, "line": "Croquetas de jamón serrano (6)"}], "LB": [{"id": "lpernil", "n": "Pernil", "p": 8.75}, {"id": "ljamon", "n": "Jamón", "p": 11.25}, {"id": "lpavo", "n": "Pavo", "p": 12}], "ALT": {"one": "paella mixta", "many": "paellas mixtas", "desc": "Por persona, {p} cada una.", "line": "Paella mixta (por persona)", "p": 16}, "IMG": {"bg": "#faf7f0", "hdr": "#082a4a", "hdrInk": "#faf7f0", "fKick": "italic 500 60px 'Cormorant Garamond', Georgia, serif", "fTitle": "700 104px 'Cormorant Garamond', Georgia, serif", "title": "Siete Mares", "accent": "#b9542f", "accent2": "#082a4a", "ink": "#202b33", "soft": "#46515a", "line": "#d8d2c7", "foot": "#082a4a", "fs": "Barlow, Arial, sans-serif", "fTotal": "700 88px 'Cormorant Garamond', Georgia, serif"}, "T": {"carry": "Lleva {got} de {target} {w}", "which": "¿De qué {lo} desea?", "mix": "Puede mezclar: uno de pavo y otro de pernil, por ejemplo.", "carryC": "Lleva <b>{tot} {w}</b>: alcanza{n} para {p}. ¿Desea que sobre para el recalentado?", "addOne": "¿Desea sumar un combo para compartir?", "justRight": "Completa con lo justo.", "keepCombos": "Siga con los combos", "remNote": "Para <b>{n}</b> le alcanzan <b>{k} {w}</b> ({pp} personas) y le {falta} <b>{f}</b>.", "remNote0": "Para <b>{n}</b>, un combo alcanza para 4.", "pickN": "Escoja {n} {w}", "pickProt": "escoja la proteína del", "completeN": "complete {target} {w} (lleva {got})", "empty": "Todavía no hay nada. Empiece por el paso 2.", "coord": "El día y la hora de retiro se coordinan con Siete Mares por WhatsApp.", "hello": "Buen día, Siete Mares. Quisiera hacer este pedido de Navidad:", "bye": "¿Para qué día y hora lo puedo retirar? Gracias.", "shareHead": "Así va nuestra Navidad de Siete Mares 🎄", "shareCta": "Cotice la suya aquí:", "sendTo": "Enviárselo por WhatsApp", "pickWho": "Escoger a quién enviárselo", "protPick": "La proteína que escoja", "imgKick": "Nuestra Navidad", "imgWa": "Pídalo por WhatsApp 6621-5905", "imgLink": "Cotice la suya en", "copied": "Copiado. Péguelo en WhatsApp", "copyFail": "Seleccione el mensaje de abajo y cópielo", "carryOk": "Lleva {got} {w} para {target} {wp}"}}, T=C.T, TAX=0.07;
 const PROT=C.PROT, PLATOS=C.PLATOS, EXA=C.EXA, EXD=C.EXD, EXB=C.EXB, LB=C.LB, ALT=C.ALT, HAS_PL=PLATOS.length>0;
 const S={n:4,mode:'combo',rem:null,extra:0,combos:[],pl:{},ex:{},name:'',cel:'',notes:'',phone:''};
 const $=id=>document.getElementById(id);
@@ -209,8 +212,8 @@ function syncCombos(){const want=plan().combos+S.extra;while(S.combos.length<wan
 function qty(id,val,min,max,shown){return `<div class="qty"><button data-q="${id}" data-d="-1" ${val<=min?'disabled':''} aria-label="Quitar">−</button><span style="${shown?'min-width:64px':''}">${shown??val}</span><button data-q="${id}" data-d="1" ${val>=max?'disabled':''} aria-label="Agregar">+</button></div>`}
 function platoRows(target){
   const got=sum(S.pl,PLATOS.map(p=>p.id));
-  return PLATOS.map(p=>`<div class="row"><div class="t">${p.n} · ${money(p.p)}<small>${p.d}</small></div>${qty('pl:'+p.id,S.pl[p.id]||0,0,got>=target?(S.pl[p.id]||0):999)}</div>`).join('')+
-   `<p class="count ${got===target?'ok':'bad'}">${got===target?'✓ ':''}${fill(T.carry,{got,target,w:plural(target,'plato','platos')})}</p>`;
+  return PLATOS.map(p=>`<div class="row"><div class="t">${p.n} · ${money(p.p)}<small>${p.d}</small></div>${qty('pl:'+p.id,S.pl[p.id]||0,0,999)}</div>`).join('')+
+   `<p class="count ${got>=target?'ok':'bad'}">${got>=target?'✓ '+fill(T.carryOk,{got,w:plural(got,'plato','platos'),target,wp:plural(target,'persona','personas')}):fill(T.carry,{got,target,w:plural(target,'plato','platos')})}</p>`;
 }
 function combosBlock(base){
   const tot=S.combos.length;let h='';
@@ -268,7 +271,7 @@ function missing(){
   const sinP=S.combos.map((c,i)=>c?0:i+1).filter(Boolean);
   if(sinP.length)m.push(`${T.pickProt} ${sinP.length>1?'combo '+sinP.slice(0,-1).join(', ')+' y '+sinP.slice(-1):'combo '+sinP[0]}`);
   const target=S.mode==='combo'?(p.plRem||0):S.n, got=sum(S.pl,PLATOS.map(x=>x.id));
-  if(target&&got!==target)m.push(fill(T.completeN,{target,w:plural(target,'plato','platos'),got}));
+  if(target&&got<target)m.push(fill(T.completeN,{target,w:plural(target,'plato','platos'),got}));
   return m;
 }
 function totals(L){const sub=L.reduce((a,[q,,u])=>a+q*u,0),tax=Math.round(sub*TAX*100)/100;return {sub,tax,tot:Math.round((sub+tax)*100)/100};}
@@ -283,7 +286,7 @@ function ticket(){
   const m=missing(),ok=!m.length&&L.length;
   $('tMiss').textContent=m.length?'Para enviar: '+m.join(', ')+'.':'';
   const msg=[T.hello,'',...(S.name.trim()?[`Nombre: ${S.name.trim()}`]:[]),...(S.cel.trim()?[`Celular: ${S.cel.trim()}`]:[]),
-    `Somos ${S.n} ${plural(S.n,'persona','personas')}`,'',...L.map(lineTxt),'',
+    `Somos ${S.n} ${plural(S.n,'persona','personas')}`,'Para retirar en el local','',...L.map(lineTxt),'',
     `Subtotal: ${money(T2.sub)}`,`ITBMS 7%: ${money(T2.tax)}`,`Total: ${money(T2.tot)}`,
     ...(S.notes.trim()?['',`Notas: ${S.notes.trim()}`]:[]),'',T.bye].join('\n');
   $('tMsg').textContent=msg;S._msg=msg;
@@ -344,8 +347,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.q){const [k,id]=t.dataset.q.split(':'),d=+t.dataset.d,o=k==='pl'?S.pl:S.ex;o[id]=Math.max(0,(o[id]||0)+d);}
   else return;
   const p=plan(),target=S.mode==='combo'?(p.plRem||0):S.n;
-  let got=sum(S.pl,PLATOS.map(x=>x.id));
-  for(let i=PLATOS.length-1;i>=0&&got>target;i--){const id=PLATOS[i].id,cut=Math.min(S.pl[id]||0,got-target);S.pl[id]=(S.pl[id]||0)-cut;got-=cut;}
+  if(!target)S.pl={};
   render();
 });
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
