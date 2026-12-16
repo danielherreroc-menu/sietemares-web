@@ -183,11 +183,11 @@ async function ghAddReviews(context, response) {
 
 export async function onRequest(context) {
   const response = await ghBaseOnRequest(context);
-  return ghAddReviews(context, await ghAddFiestas(context, await ghAddLinks(response)));
+  return ghAddReviews(context, await ghAddFiestas(context, await ghAddLinks(response, new URL(context.request.url).pathname)));
 }
 
 // Enlaces que se agregan al pie de todas las páginas
-const GH_LINKS = [{"find":"href=\"/carta/\"","add":"<a href=\"/a-domicilio/\">A domicilio</a>","skip":"href=\"/a-domicilio/\""},{"find":"href=\"/nuestras-bebidas/\"","add":"<a href=\"/paella-en-panama/\">Paella en Panamá</a>","skip":"href=\"/paella-en-panama/\""},{"find":"href=\"/paella-en-panama/\"","add":"<a href=\"/centollo-en-panama/\">Centollo y langosta</a>","skip":"href=\"/centollo-en-panama/\""},{"find":"href=\"/salones-para-eventos-en-panama/\"","add":"<a href=\"/ubicacion-siete-mares/\">Ubicación</a>","skip":"href=\"/ubicacion-siete-mares/\""},{"find":"href=\"/opina/\"","add":"<a href=\"/en/seafood-restaurant-panama-city/\" lang=\"en\">In English</a>","skip":"href=\"/en/seafood-restaurant-panama-city/\""},{"find":"href=\"/carta/\"","add":"<a href=\"/navidad/\">Navidad</a>","skip":"href=\"/navidad/\""}];
+const GH_LINKS = [{"find":"href=\"/carta/\"","add":"<a href=\"/a-domicilio/\">A domicilio</a>","skip":"href=\"/a-domicilio/\"","notOn":["/navidad/","/navidad","/arme-su-navidad/","/arme-su-navidad"]},{"find":"href=\"/nuestras-bebidas/\"","add":"<a href=\"/paella-en-panama/\">Paella en Panamá</a>","skip":"href=\"/paella-en-panama/\""},{"find":"href=\"/paella-en-panama/\"","add":"<a href=\"/centollo-en-panama/\">Centollo y langosta</a>","skip":"href=\"/centollo-en-panama/\""},{"find":"href=\"/salones-para-eventos-en-panama/\"","add":"<a href=\"/ubicacion-siete-mares/\">Ubicación</a>","skip":"href=\"/ubicacion-siete-mares/\""},{"find":"href=\"/opina/\"","add":"<a href=\"/en/seafood-restaurant-panama-city/\" lang=\"en\">In English</a>","skip":"href=\"/en/seafood-restaurant-panama-city/\""},{"find":"href=\"/carta/\"","add":"<a href=\"/navidad/\">Navidad</a>","skip":"href=\"/navidad/\""}];
 
 // Velocidad: Analytics y el píxel de Meta cargan después de que se ve la página
 const GH_TUNE = {"defer":true};
@@ -197,7 +197,7 @@ const GH_TUNE = {"defer":true};
 // GH_TUNE (opcional): defer = Analytics y el píxel de Meta cargan al primer toque/scroll o 3.5 s después de cargar;
 // headAdd = etiquetas que se agregan antes de </head>; headRemove = textos exactos que se quitan.
 const GH_LATE = '<script>window.ghLate=function(f){var d=0,g=function(){if(d)return;d=1;f()};["scroll","pointerdown","touchstart","keydown"].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});if(document.readyState==="complete")setTimeout(g,3500);else addEventListener("load",function(){setTimeout(g,3500)})};</script>';
-async function ghAddLinks(response) {
+async function ghAddLinks(response, path) {
   const tune = (typeof GH_TUNE !== 'undefined') ? GH_TUNE : null;
   if ((!GH_LINKS.length && !tune) || response.status !== 200 || !(response.headers.get('content-type') || '').includes('text/html')) return response;
   let html;
@@ -221,6 +221,7 @@ async function ghAddLinks(response) {
       let foot = html.slice(fs);
       for (const l of GH_LINKS) {
         if (foot.includes(l.skip)) continue;
+        if (l.notOn && path && l.notOn.includes(path)) continue;
         const i = foot.indexOf(l.find);
         if (i < 0) continue;
         const pos = l.before ? foot.lastIndexOf('<a', i) : foot.indexOf('</a>', i) + 4;
