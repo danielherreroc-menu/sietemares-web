@@ -21,9 +21,10 @@ const POPUP_SCRIPT_CLUB = '<script src="/assets/club-popup.v1.js" defer></script
 const POPUP_SCRIPT_NAVIDAD = '<script src="/assets/navidad-popup.v3.js" defer></script>';
 const POPUP_NAVIDAD_HASTA = 1799298000000;
 
+const CONTACT_JS = `<script>/* medicion de contacto: llamadas, WhatsApp, reservas y como llegar */(function(){document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.id==='tWa'||a.id==='sWa'||a.getAttribute('aria-disabled')==='true')return;var h=a.getAttribute('href')||'',t=/^tel:/i.test(h)?'llamada':/wa\\.me|whatsapp\\.com/i.test(h)?'whatsapp':/riservi\\.com/i.test(h)?'reserva':/maps\\.app\\.goo\\.gl|g\\.page|google\\.[a-z.]+\\/maps|waze\\.com/i.test(h)?'como_llegar':null;if(!t)return;try{if(window.gtag)gtag('event','contacto',{tipo:t,pagina:location.pathname});}catch(x){}try{if(window.fbq)fbq('track',t==='como_llegar'?'FindLocation':'Contact',{content_category:t});}catch(x){}},true);})();</script>`;
 class InjectHead {
   element(element) {
-    element.append(PIXEL_HEAD, { html: true });
+    element.append(PIXEL_HEAD + CONTACT_JS, { html: true });
   }
 }
 
