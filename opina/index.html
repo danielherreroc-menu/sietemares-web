@@ -42,22 +42,35 @@
     </div>
   </header>
 
+  <style>
+    .review-hint{margin:.85rem auto 0;max-width:380px;font-size:.92rem;font-style:italic;opacity:.85}
+    .review-main{margin-top:1.75rem}
+    .review-main .button{width:100%;max-width:360px}
+    .review-alt{margin-top:1rem;font-size:.95rem}
+    .review-alt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+    .review-en{margin-top:1rem;font-size:.9rem;opacity:.8}
+    .review-en a{color:inherit;text-decoration:underline}
+    .review-help{border-top:1px solid var(--line);margin-top:1.75rem;padding-top:1.25rem;font-size:.95rem}
+    .review-help a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    @media (max-width:600px){.review-page{min-height:0;padding:1.25rem 0 2.5rem}.review-card{padding:1.75rem 1.25rem}.review-copy h1{font-size:2.25rem}.review-copy .lead{font-size:1.05rem}.review-main{margin-top:1.25rem}}
+  </style>
   <main id="contenido" class="review-page">
     <section class="container review-card" aria-labelledby="review-title">
       <div class="review-copy">
         <p class="eyebrow">Gracias por visitarnos</p>
         <h1 id="review-title">¿Cómo fue su experiencia en Siete Mares?</h1>
-        <p class="lead">Su opinión nos ayuda a reconocer lo que hacemos bien y a cuidar cada detalle de su próxima visita.</p>
-        <p>Elija dónde desea compartir su comentario:</p>
-        <div class="review-actions">
-          <a class="button button-primary" href="https://g.page/r/CWuvr0RQZEd1EAE/review" target="_blank" rel="noopener">Opinar en Google</a>
-          <a class="button button-secondary" href="https://www.tripadvisor.com/UserReviewEdit-g294480-d1054064-Siete_Mares-Panama_City_Panama_Province.html" target="_blank" rel="noopener">Opinar en TripAdvisor</a>
-          <a class="button button-secondary" href="https://www.degustapanama.com/panama/votar/calificar_restaurante_95.html" target="_blank" rel="noopener">Opinar en Degusta</a>
+        <p class="lead">Le toma un minuto y ayuda a que más personas nos encuentren en Google.</p>
+        <div class="review-main">
+          <a class="button button-primary" data-review="google" href="https://g.page/r/CWuvr0RQZEd1EAE/review" target="_blank" rel="noopener">Opinar en Google</a>
         </div>
-        <p class="review-note">Los botones abren la plataforma elegida en una nueva ventana.</p>
+        <p class="review-hint">Si lo desea, mencione qué pidió o qué celebraba: a otros les ayuda a decidir.</p>
+        <p class="review-alt">¿Prefiere otra plataforma? <a data-review="tripadvisor" href="https://www.tripadvisor.com/UserReviewEdit-g294480-d1054064-Siete_Mares-Panama_City_Panama_Province.html" target="_blank" rel="noopener">TripAdvisor</a> · <a data-review="degusta" href="https://www.degustapanama.com/panama/votar/calificar_restaurante_95.html" target="_blank" rel="noopener">Degusta</a></p>
+        <p class="review-en" lang="en">Visiting Panama? Please share your experience on <a data-review="google" href="https://g.page/r/CWuvr0RQZEd1EAE/review" target="_blank" rel="noopener">Google</a> or <a data-review="tripadvisor" href="https://www.tripadvisor.com/UserReviewEdit-g294480-d1054064-Siete_Mares-Panama_City_Panama_Province.html" target="_blank" rel="noopener">TripAdvisor</a>.</p>
+        <p class="review-help">¿Algo no estuvo a la altura? Escríbanos directamente por WhatsApp al <a data-review="whatsapp" href="https://wa.me/50766215905?text=Hola%2C%20estuve%20en%20Siete%20Mares%20y%20quiero%20comentarles%20algo%3A%20" target="_blank" rel="noopener">+507 6621-5905</a>. Queremos saberlo.</p>
       </div>
     </section>
   </main>
+  <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-review]');if(!a)return;var p=a.getAttribute('data-review');try{if(typeof gtag==='function')gtag('event','review_click',{platform:p,transport_type:'beacon'})}catch(x){}try{if(typeof fbq==='function')fbq('trackCustom','ReviewClick',{platform:p})}catch(x){}});</script>
 
   <footer class="site-footer">
     <div class="container footer-grid">
