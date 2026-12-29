@@ -29,12 +29,14 @@ class InjectHead {
 }
 
 class InjectBody {
-  constructor(isClub) {
+  constructor(isClub, noPopup) {
     this.isClub = isClub;
+    this.noPopup = noPopup;
   }
   element(element) {
     element.prepend(PIXEL_NOSCRIPT, { html: true });
-    element.append((Date.now() < POPUP_NAVIDAD_HASTA ? POPUP_SCRIPT_NAVIDAD : POPUP_SCRIPT_CLUB), { html: true });
+    // Sin pop-up en la pagina del Sobre Rojo: la gente llega desde los ads y el pop-up le tapa la pagina.
+    if (!this.noPopup) element.append((Date.now() < POPUP_NAVIDAD_HASTA ? POPUP_SCRIPT_NAVIDAD : POPUP_SCRIPT_CLUB), { html: true });
     if (this.isClub) element.append(LEAD_SCRIPT, { html: true });
   }
 }
@@ -74,7 +76,7 @@ async function ghBaseOnRequest(context) {
 
     return new HTMLRewriter()
       .on('head', new InjectHead())
-      .on('footer.site-footer', new InjectJobs()).on('body', new InjectBody(isClub))
+      .on('footer.site-footer', new InjectJobs()).on('body', new InjectBody(isClub, /^\/sobre-rojo(\/|$)/.test(url.pathname)))
       .transform(out);
   } catch (err) {
     // Si algo falla, se sirve la respuesta original sin tocar: el sitio nunca se cae por esto.
